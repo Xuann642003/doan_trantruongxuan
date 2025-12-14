@@ -1,0 +1,59 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <!-- P1 -->
+    <FrameLayout
+        android:id="@+id/p1"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="#FFCDD2">
+
+        <!-- NOTEPAD dọc -->
+        <TextView
+            android:id="@+id/txtVertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="N\nO\nT\nE\nP\nA\nD"
+            android:textSize="24sp"
+            android:textStyle="bold"/>
+
+        <!-- NOTEPAD ngang -->
+        <TextView
+            android:id="@+id/txtHorizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="NOTEPAD"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:visibility="gone"/>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/p2"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="#C8E6C9"/>
+
+    <FrameLayout
+        android:id="@+id/p3"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="#BBDEFB"/>
+
+    <FrameLayout
+        android:id="@+id/p4"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="#FFF9C4"/>
+
+</LinearLayout>
