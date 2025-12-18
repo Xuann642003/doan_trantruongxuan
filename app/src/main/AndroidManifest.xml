@@ -28,6 +28,11 @@
             android:exported="false"
             android:label="@string/title_activity_second"
             android:theme="@style/Theme.Doan_trantruongxuan" />
+        <activity
+            android:name=".EatActivity"
+            android:exported="false"
+            android:label="@string/title_activity_second"
+            android:theme="@style/Theme.Doan_trantruongxuan" />
     </application>
 
 </manifest>

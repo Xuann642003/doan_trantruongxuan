@@ -1,5 +1,6 @@
 package com.example.doan_trantruongxuan
 
+import android.animation.LayoutTransition
 import android.content.Intent
 import android.os.Bundle
 import android.view.GestureDetector
@@ -8,28 +9,36 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.doan_trantruongxuan.SecondActivity
-import android.animation.LayoutTransition
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var views: List<View>
-    private lateinit var txtVertical: TextView
-    private lateinit var txtHorizontal: TextView
+
+    // P1
+    private lateinit var txtP1Vertical: TextView
+    private lateinit var txtP1Horizontal: TextView
+
+    // P2
+    private lateinit var txtP2Vertical: TextView
+    private lateinit var txtP2Horizontal: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Set LayoutTransition to the root layout
+        // Root animation
         val root = findViewById<LinearLayout>(R.id.rootLayout)
         root.layoutTransition = LayoutTransition()
 
-        // Initialize text views
-        txtVertical = findViewById(R.id.txtVertical)
-        txtHorizontal = findViewById(R.id.txtHorizontal)
+        // P1 text
+        txtP1Vertical = findViewById(R.id.txtVertical)
+        txtP1Horizontal = findViewById(R.id.txtHorizontal)
 
-        // Initialize views for p1, p2, p3, p4
+        // P2 text
+        txtP2Vertical = findViewById(R.id.txtEatingVertical)
+        txtP2Horizontal = findViewById(R.id.txtEatingHorizontal)
+
+        // Views
         views = listOf(
             findViewById(R.id.p1),
             findViewById(R.id.p2),
@@ -37,61 +46,97 @@ class MainActivity : AppCompatActivity() {
             findViewById(R.id.p4)
         )
 
-        // Gesture detection for each view
+        // Gesture + zoom
         views.forEach { view ->
+
             val detector = GestureDetector(
                 this,
                 object : GestureDetector.SimpleOnGestureListener() {
-                    // Handle single tap
+
                     override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
                         expand(view)
                         return true
                     }
 
-                    // Handle double tap
                     override fun onDoubleTap(e: MotionEvent): Boolean {
-                        // Check if the double tap is on p1, and launch SecondActivity
-                        if (view.id == R.id.p1) {
-                            val intent = Intent(this@MainActivity, NoteActivity::class.java)
-                            startActivity(intent)
+                        when (view.id) {
+                            R.id.p1 -> {
+                                startActivity(
+                                    Intent(this@MainActivity, NoteActivity::class.java)
+                                )
+                            }
+                            R.id.p2 -> {
+                                startActivity(
+                                    Intent(this@MainActivity, EatActivity::class.java)
+                                )
+                            }
                         }
                         return true
                     }
                 }
             )
 
-            // Set OnTouchListener for each view to detect gestures
-            view.setOnTouchListener { _, event ->
+            view.setOnTouchListener { v, event ->
+
+                // Zoom effect
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        v.animate().scaleX(1.06f).scaleY(1.06f).setDuration(120).start()
+                    }
+                    MotionEvent.ACTION_UP,
+                    MotionEvent.ACTION_CANCEL -> {
+                        v.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
+                    }
+                }
+
                 detector.onTouchEvent(event)
                 true
             }
         }
     }
 
-    // Expand the selected view and adjust the layout
+    // Expand logic
     private fun expand(selected: View) {
         views.forEach { view ->
             val params = view.layoutParams as LinearLayout.LayoutParams
 
-            // Expand selected view (p1)
             if (view == selected) {
                 params.weight = 7f
-
-                if (view.id == R.id.p1) {
-                    txtVertical.visibility = View.GONE
-                    txtHorizontal.visibility = View.VISIBLE
-                }
+                showHorizontal(view.id)
             } else {
                 params.weight = 1f
-
-                // Shrink other views
-                if (view.id == R.id.p1) {
-                    txtVertical.visibility = View.VISIBLE
-                    txtHorizontal.visibility = View.GONE
-                }
+                showVertical(view.id)
             }
 
             view.layoutParams = params
+        }
+    }
+
+    // ===== TEXT CONTROL =====
+
+    private fun showHorizontal(id: Int) {
+        when (id) {
+            R.id.p1 -> {
+                txtP1Vertical.visibility = View.GONE
+                txtP1Horizontal.visibility = View.VISIBLE
+            }
+            R.id.p2 -> {
+                txtP2Vertical.visibility = View.GONE
+                txtP2Horizontal.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun showVertical(id: Int) {
+        when (id) {
+            R.id.p1 -> {
+                txtP1Vertical.visibility = View.VISIBLE
+                txtP1Horizontal.visibility = View.GONE
+            }
+            R.id.p2 -> {
+                txtP2Vertical.visibility = View.VISIBLE
+                txtP2Horizontal.visibility = View.GONE
+            }
         }
     }
 }

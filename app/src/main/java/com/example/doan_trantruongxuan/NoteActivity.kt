@@ -228,4 +228,4 @@ class NoteActivity : AppCompatActivity() {
     }
 }
 
-annotation class SecondActivity
+
