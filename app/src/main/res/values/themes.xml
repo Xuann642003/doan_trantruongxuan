@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base theme for your app -->
+    <style name="Theme.Doan_trantruongxuan" parent="Theme.AppCompat.Light.NoActionBar">
+    </style>
+
+</resources>
